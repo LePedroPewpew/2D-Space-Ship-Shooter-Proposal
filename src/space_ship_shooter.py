@@ -18,9 +18,6 @@ class Player():
     def move(self, dir):
         self.pos = self.pos + (dir * self.speed)
 
-
-
-
 def main():
     pygame.init()
     clock = pygame.time.Clock()
@@ -44,9 +41,13 @@ def main():
         if keys[pygame.K_UP]:
             player.move(pygame.Vector2(0,-1))
 
+        screen.fill((0,0,0))
         player.draw(screen)
         pygame.display.flip()
         clock.tick(60)
+
+
+
 
 if __name__ == "__main__":
     main()
