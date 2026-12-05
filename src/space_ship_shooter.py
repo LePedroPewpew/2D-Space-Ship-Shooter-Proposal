@@ -16,6 +16,7 @@ class Player():
 
 def main():
     pygame.init()
+    clock = pygame.time.Clock()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("Space Ship Shooter")
 
@@ -24,7 +25,7 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-
+        
 
 if __name__ == "__main__":
     main()
