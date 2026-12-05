@@ -7,10 +7,14 @@ HEIGHT = 480
 
 
 class Player():
-    def __init__(self, pos=(0,0)):
+    def __init__(self, pos=(0,0), sprite_path = "temporary_player.png"):
         self.pos = pygame.Vector2(pos)
         self.speed = 10.0
+        self.img = pygame.image.load(sprite_path).convert_alpha()
 
+    def draw(self, screen):
+        screen.blit(self.img, self.pos)
+    
     def move(self, dir):
         self.pos = self.pos + (dir * self.speed)
 
@@ -23,7 +27,7 @@ def main():
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("Space Ship Shooter")
     
-    player = Player((WIDTH//2, HEIGHT//2))
+    player = Player((WIDTH//2, HEIGHT//2), sprite_path="temporary_player.png")
 
     while True:
         for event in pygame.event.get():
