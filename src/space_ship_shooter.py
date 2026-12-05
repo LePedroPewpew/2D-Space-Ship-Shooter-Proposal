@@ -21,7 +21,7 @@ class Player():
 def main():
     pygame.init()
     clock = pygame.time.Clock()
-    screen = pygame.display.set_mode((WIDTH, HEIGHT))
+    screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
     pygame.display.set_caption("Space Ship Shooter")
     
     player = Player((WIDTH//2, HEIGHT//2), sprite_path="temporary_player.png")
