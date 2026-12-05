@@ -15,3 +15,7 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+
+
+if __name__ == "__main__":
+    main()
