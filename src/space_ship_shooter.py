@@ -11,8 +11,8 @@ class Player():
         self.pos = pygame.Vector2(pos)
         self.speed = 10.0
 
-    def draw(self, screen):
-        pygame.draw.rect(screen, (255,255,0), self.pos)
+    def move(self, dir):
+        self.pos = self.pos + (dir * self.speed)
 
 
 
@@ -22,6 +22,8 @@ def main():
     clock = pygame.time.Clock()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("Space Ship Shooter")
+    
+    player = Player((WIDTH//2, HEIGHT//2))
 
     while True:
         for event in pygame.event.get():
@@ -30,13 +32,13 @@ def main():
                 sys.exit()
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT]:
-            x-= Player.self.speed
+            player.move(pygame.Vector2(-1,0))
         if keys[pygame.K_RIGHT]:
-            x+= Player.self.speed
+            player.move(pygame.Vector2(1,0))
         if keys[pygame.K_DOWN]:
-            y+= Player.self.speed
+            player.move(pygame.Vector2(0,1))
         if keys[pygame.K_UP]:
-            y-= Player.self.speed
+            player.move(pygame.Vector2(0,-1))
 
 if __name__ == "__main__":
     main()
