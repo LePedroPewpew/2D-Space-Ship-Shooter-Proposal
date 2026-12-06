@@ -2,23 +2,26 @@ import random
 import pygame
 import sys
 
-WIDTH = 640
-HEIGHT = 480
+WIDTH = 900
+HEIGHT = 900
 
 
 class Player():
     def __init__(self, pos=(0,0), sprite_path = "temporary_player.png"):
-        self.pos = pygame.Vector2(pos)
         self.speed = 10.0
         self.img = pygame.image.load(sprite_path).convert_alpha()
+        self.rect = self.img.get_rect(topleft=pos)
         
 
     def draw(self, screen):
-        screen.blit(self.img, self.pos)
+        screen.blit(self.img, self.rect)
     
     def move(self, dir):
-        self.pos = self.pos + (dir * self.speed)
+        self.rect.x += dir.x * self.speed
+        self.rect.y += dir.y * self.speed
 
+        self.rect.clamp_ip(pygame.Rect(0,0, WIDTH, HEIGHT))
+    
     def get_rect(self):
         return self.img.get_rect(topleft=self.pos)
 
