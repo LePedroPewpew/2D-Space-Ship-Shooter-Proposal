@@ -61,11 +61,20 @@ class Projectile():
     def off_screen(self):
         return self.rect.bottom < 0
 
-class Obstacle():
+class Asteroid():
     def __init__(self, pos, sprite_path="Asteroid.png"):
         self.img = pygame.image.load(sprite_path).convert_alpha
         self.rect = self.img.get_rect(center=pos)
-        self.speed = 15
+        self.speed = 3
+
+    def update(self):
+        self.rect.y += self.speed
+
+    def draw(self, screen):
+        screen.blit(self.img, self.rect)
+
+    def off_screen(self):
+        return self.rect.top > HEIGHT
 
 def update_projectiles(pellets):
     for pellet in pellets:
