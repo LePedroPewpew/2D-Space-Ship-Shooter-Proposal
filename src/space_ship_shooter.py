@@ -63,15 +63,15 @@ def main():
             player.move(pygame.Vector2(0,1))
         if keys[pygame.K_UP]:
             player.move(pygame.Vector2(0,-1))
-            if event.type == pygame.VIDEORESIZE:
-                if not fullscreen:
-                    screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
-            if keys[pygame.K_f]:
-                fullscreen = not fullscreen
-                if fullscreen:
-                    screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
-                else:
-                     screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
+        if event.type == pygame.VIDEORESIZE:
+            if not fullscreen:
+                screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
+        if keys[pygame.K_f]:
+            fullscreen = not fullscreen
+            if fullscreen:
+                screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
+            else:
+                screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
         
         screen.fill((0,0,0))
         player.draw(screen)
