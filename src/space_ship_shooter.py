@@ -11,12 +11,16 @@ class Player():
         self.pos = pygame.Vector2(pos)
         self.speed = 10.0
         self.img = pygame.image.load(sprite_path).convert_alpha()
+        
 
     def draw(self, screen):
         screen.blit(self.img, self.pos)
     
     def move(self, dir):
         self.pos = self.pos + (dir * self.speed)
+
+    def get_rect(self):
+        return self.img.get_rect(topleft=self.pos)
 
 def main():
     pygame.init()
@@ -57,7 +61,7 @@ def main():
         pygame.display.flip()
         clock.tick(60)
 
-
+        
 
 
 if __name__ == "__main__":
