@@ -83,7 +83,7 @@ def main():
                 pygame.quit()
                 sys.exit()
             if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_SPACE:
+                if event.key == pygame.K_z:
                     pellets.append(Projectile((player.rect.centerx, player.rect.top)))
         
         Player.player_movement(player)
