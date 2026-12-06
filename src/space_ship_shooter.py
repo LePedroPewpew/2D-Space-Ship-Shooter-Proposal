@@ -37,6 +37,8 @@ class Projectile():
         self.rect = self.img.get_rect(center=pos)
         self.speed = 15
 
+    def update(self):
+        self.rect.y -= self.speed
 
 
 def main():
