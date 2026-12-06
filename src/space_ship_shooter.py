@@ -5,8 +5,6 @@ import sys
 WIDTH = 900
 HEIGHT = 900
 
-pellet_img = pygame.image.load("pellet.png").convert_alpha()
-
 class Player():
     def __init__(self, pos=(0,0), sprite_path = "temporary_player.png"):
         self.speed = 10.0
@@ -29,12 +27,23 @@ class Player():
         self.rect.clamp_ip(pygame.Rect(0,0, WIDTH, HEIGHT))
     
     def get_rect(self):
-        return self.rect       
+        return self.rect
+
+    def player_movement(player):
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_LEFT]:
+            player.move(pygame.Vector2(-1,0))
+        if keys[pygame.K_RIGHT]:
+            player.move(pygame.Vector2(1,0))
+        if keys[pygame.K_DOWN]:
+            player.move(pygame.Vector2(0,1))
+        if keys[pygame.K_UP]:
+            player.move(pygame.Vector2(0,-1))
 
 
 class Projectile():
-    def __init__(self, pos):
-        self.img = pellet_img
+    def __init__(self, pos, sprite_path="pellet.png"):
+        self.img = pygame.image.load(sprite_path).convert_alpha()
         self.rect = self.img.get_rect(center=pos)
         self.speed = 15
 
@@ -48,13 +57,14 @@ class Projectile():
         return self.rect.bottom < 0
 
 
+
 def main():
     pygame.init()
     clock = pygame.time.Clock()
     screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
     fullscreen = False
     pygame.display.set_caption("Space Ship Shooter")
-
+    pellets = []
     
     player = Player((WIDTH//2, HEIGHT//2), sprite_path="temporary_player.png")
 
@@ -63,27 +73,32 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_LEFT]:
-            player.move(pygame.Vector2(-1,0))
-        if keys[pygame.K_RIGHT]:
-            player.move(pygame.Vector2(1,0))
-        if keys[pygame.K_DOWN]:
-            player.move(pygame.Vector2(0,1))
-        if keys[pygame.K_UP]:
-            player.move(pygame.Vector2(0,-1))
+        Player.player_movement(player)
+        
         if event.type == pygame.VIDEORESIZE:
             if not fullscreen:
                 screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
-        if keys[pygame.K_f]:
+        if pygame.key.get_pressed()[pygame.K_f]:
             fullscreen = not fullscreen
             if fullscreen:
                 screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
             else:
                 screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
         
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                print("shots fired")
+                pellets.append(Projectile((player.rect.centerx, player.rect.top)))
+    
+        for pellet in pellets:
+            pellet.update()
+
+            pellets = [pellet for pellet in pellets if not pellet.off_screen()]
+        
         screen.fill((0,0,0))
         player.draw(screen)
+        for pellet in pellets:
+            pellet.draw(screen)
         pygame.display.flip()
         clock.tick(60)
 
