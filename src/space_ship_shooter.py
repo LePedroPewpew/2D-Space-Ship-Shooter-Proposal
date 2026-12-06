@@ -10,11 +10,16 @@ class Player():
     def __init__(self, pos=(0,0), sprite_path = "temporary_player.png"):
         self.speed = 10.0
         self.img = pygame.image.load(sprite_path).convert_alpha()
-        self.rect = self.img.get_rect(topleft=pos)
+        self.rect = self.img.get_rect(center=pos)
+        self.rect.inflate_ip(-10, -10)
         
 
     def draw(self, screen):
+        img_rect = self.img.get_rect(center=self.rect.center)
+        
         screen.blit(self.img, self.rect)
+        pygame.draw.rect(screen, (255,0,0), self.rect, 2) 
+        pygame.draw.rect(screen, (0,255,0), img_rect, 2)
     
     def move(self, dir):
         self.rect.x += dir.x * self.speed
@@ -23,7 +28,7 @@ class Player():
         self.rect.clamp_ip(pygame.Rect(0,0, WIDTH, HEIGHT))
     
     def get_rect(self):
-        return self.img.get_rect(topleft=self.pos)
+        return self.rect       
 
 def main():
     pygame.init()
