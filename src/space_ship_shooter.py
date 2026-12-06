@@ -79,7 +79,6 @@ def main():
                 sys.exit()
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_SPACE:
-                    print("shots fired")
                     pellets.append(Projectile((player.rect.centerx, player.rect.top)))
         
         Player.player_movement(player)
