@@ -18,8 +18,8 @@ class Player():
         img_rect = self.img.get_rect(center=self.rect.center)
         
         screen.blit(self.img, self.rect)
-        pygame.draw.rect(screen, (255,0,0), self.rect, 2) 
-        pygame.draw.rect(screen, (0,255,0), img_rect, 2)
+        #pygame.draw.rect(screen, (255,0,0), self.rect, 2) 
+        #pygame.draw.rect(screen, (0,255,0), img_rect, 2)
     
     def move(self, dir):
         self.rect.x += dir.x * self.speed
