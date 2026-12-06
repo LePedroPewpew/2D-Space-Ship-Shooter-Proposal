@@ -30,15 +30,20 @@ class Player():
         return self.rect
 
     def player_movement(player):
+        direction = pygame.Vector2(0,0)
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT]:
-            player.move(pygame.Vector2(-1,0))
+            direction.x -= 1
         if keys[pygame.K_RIGHT]:
-            player.move(pygame.Vector2(1,0))
+            direction.x += 1
         if keys[pygame.K_DOWN]:
-            player.move(pygame.Vector2(0,1))
+            direction.y += 1
         if keys[pygame.K_UP]:
-            player.move(pygame.Vector2(0,-1))
+            direction.y -= 1
+        if direction.length() > 0:
+            direction = direction.normalize()
+        
+        player.move(direction)
 
 
 class Projectile():
