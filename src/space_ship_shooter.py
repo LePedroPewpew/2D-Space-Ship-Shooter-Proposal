@@ -5,6 +5,7 @@ import sys
 WIDTH = 900
 HEIGHT = 900
 
+pellet_img = pygame.image.load("pellet.png").convert_alpha()
 
 class Player():
     def __init__(self, pos=(0,0), sprite_path = "temporary_player.png"):
@@ -32,13 +33,19 @@ class Player():
 
 
 class Projectile():
-    def __init__(self, pos, sprite_path="pellet"):
-        self.img = pygame.image.load(sprite_path).convert_alpha()
+    def __init__(self, pos):
+        self.img = pellet_img
         self.rect = self.img.get_rect(center=pos)
         self.speed = 15
 
     def update(self):
         self.rect.y -= self.speed
+
+    def draw(self, screen):
+        screen.blit(self.img, self.rect)
+
+    def off_screen(self):
+        return self.rect.bottom < 0
 
 
 def main():
