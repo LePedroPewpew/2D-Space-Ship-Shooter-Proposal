@@ -42,7 +42,7 @@ class Player():
 
 
 class Projectile():
-    def __init__(self, pos, sprite_path="pellet.png"):
+    def __init__(self, pos, sprite_path = "pellet.png"):
         self.img = pygame.image.load(sprite_path).convert_alpha()
         self.rect = self.img.get_rect(center=pos)
         self.speed = 15
@@ -56,6 +56,10 @@ class Projectile():
     def off_screen(self):
         return self.rect.bottom < 0
 
+def update_projectiles(pellets):
+    for pellet in pellets:
+        pellet.update()   
+    return [pellet for pellet in pellets if not pellet.off_screen()]
 
 
 def main():
@@ -73,6 +77,11 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_SPACE:
+                    print("shots fired")
+                    pellets.append(Projectile((player.rect.centerx, player.rect.top)))
+        
         Player.player_movement(player)
         
         if event.type == pygame.VIDEORESIZE:
@@ -85,15 +94,7 @@ def main():
             else:
                 screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
         
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_SPACE:
-                print("shots fired")
-                pellets.append(Projectile((player.rect.centerx, player.rect.top)))
-    
-        for pellet in pellets:
-            pellet.update()
-
-            pellets = [pellet for pellet in pellets if not pellet.off_screen()]
+        pellets = update_projectiles(pellets)        
         
         screen.fill((0,0,0))
         player.draw(screen)
