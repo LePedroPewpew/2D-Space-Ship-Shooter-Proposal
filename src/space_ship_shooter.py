@@ -30,6 +30,15 @@ class Player():
     def get_rect(self):
         return self.rect       
 
+
+class Projectile():
+    def __init__(self, pos, sprite_path="pellet"):
+        self.img = pygame.image.load(sprite_path).convert_alpha()
+        self.rect = self.img.get_rect(center=pos)
+        self.speed = 15
+
+
+
 def main():
     pygame.init()
     clock = pygame.time.Clock()
