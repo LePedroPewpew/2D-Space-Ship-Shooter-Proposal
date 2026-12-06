@@ -89,6 +89,8 @@ def main():
     fullscreen = False
     pygame.display.set_caption("Space Ship Shooter")
     pellets = []
+    asteroids = []
+    score = 0
     
     player = Player((WIDTH//2, HEIGHT//2), sprite_path="temporary_player.png")
 
