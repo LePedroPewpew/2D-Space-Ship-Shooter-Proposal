@@ -16,7 +16,7 @@ class Player():
     def draw(self, screen):
         img_rect = self.img.get_rect(center=self.rect.center)
         
-        screen.blit(self.img, self.rect)
+        screen.blit(self.img, img_rect)
         #pygame.draw.rect(screen, (255,0,0), self.rect, 2) 
         #pygame.draw.rect(screen, (0,255,0), img_rect, 2)
     
@@ -132,6 +132,9 @@ def main():
         player.draw(screen)
         for pellet in pellets:
             pellet.draw(screen)
+        for asteroid in asteroids:
+            asteroid.draw(screen)
+        
         pygame.display.flip()
         clock.tick(60)
 
