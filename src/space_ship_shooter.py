@@ -134,6 +134,16 @@ def main():
             pellet.draw(screen)
         for asteroid in asteroids:
             asteroid.draw(screen)
+
+        for asteroid in asteroids[:]:
+            for pellet in pellets[:]:
+                if asteroid.rect.colliderect(pellet.rect):
+
+                    asteroids.remove(asteroid)
+                    pellets.remove(pellet)
+                    score += 1
+
+                    break
         
         pygame.display.flip()
         clock.tick(60)
