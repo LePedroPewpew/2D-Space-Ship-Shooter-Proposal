@@ -92,6 +92,9 @@ def main():
     asteroids = []
     score = 0
     asteroid_timer = 0
+    
+    font = pygame.font.Font(None, 36)
+    
     player = Player((WIDTH//2, HEIGHT//2), sprite_path="temporary_player.png")
 
     while True:
@@ -144,6 +147,9 @@ def main():
                     score += 1
 
                     break
+        
+        score_text = font.render(f"Score: {score}", True, (255, 255, 255))
+        screen.blit(score_text, (10, 10))
         
         pygame.display.flip()
         clock.tick(60)
