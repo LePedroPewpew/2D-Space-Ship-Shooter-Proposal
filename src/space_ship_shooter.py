@@ -63,7 +63,7 @@ class Projectile():
 
 class Asteroid():
     def __init__(self, pos, sprite_path="Asteroid.png"):
-        self.img = pygame.image.load(sprite_path).convert_alpha
+        self.img = pygame.image.load(sprite_path).convert_alpha()
         self.rect = self.img.get_rect(center=pos)
         self.speed = 3
 
@@ -91,7 +91,7 @@ def main():
     pellets = []
     asteroids = []
     score = 0
-    
+    asteroid_timer = 0
     player = Player((WIDTH//2, HEIGHT//2), sprite_path="temporary_player.png")
 
     while True:
@@ -116,6 +116,17 @@ def main():
                 screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
         
         pellets = update_projectiles(pellets)        
+        
+        asteroid_timer +=1
+
+        if asteroid_timer >= 60:
+            asteroid_timer = 0
+            asteroids.append(Asteroid((random.randint(50, WIDTH -50), -50)))
+        for asteroid in asteroids:
+            asteroid.update()
+        asteroids = [asteroid for asteroid in asteroids if not asteroid.off_screen()]
+        
+        
         
         screen.fill((0,0,0))
         player.draw(screen)
