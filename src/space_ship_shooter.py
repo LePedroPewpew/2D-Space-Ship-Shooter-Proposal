@@ -65,7 +65,7 @@ class Asteroid():
     def __init__(self, pos, sprite_path="Asteroid.png"):
         self.img = pygame.image.load(sprite_path).convert_alpha()
         self.rect = self.img.get_rect(center=pos)
-        self.speed = 3
+        self.speed = 2
 
     def update(self):
         self.rect.y += self.speed
@@ -119,7 +119,7 @@ def main():
         
         asteroid_timer +=1
 
-        if asteroid_timer >= 60:
+        if asteroid_timer >= 50:
             asteroid_timer = 0
             asteroids.append(Asteroid((random.randint(50, WIDTH -50), -50)))
         for asteroid in asteroids:
