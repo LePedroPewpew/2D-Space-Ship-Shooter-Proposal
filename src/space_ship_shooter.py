@@ -157,7 +157,10 @@ def main():
             
             score_text = font.render(f"Score: {score}", True, (255, 255, 255))
             screen.blit(score_text, (10, 10))
-        
+        else:
+            game_over_text = font.render("GAME OVER", True, (255,0,0))
+            screen.blit(game_over_text, (WIDTH//2 - game_over_text.get_width() //2, WIDTH //2 - 50))
+            screen.blit(score_text, (WIDTH//2 - game_over_text.get_width() //2, WIDTH //2 + 50))
         pygame.display.flip()
         clock.tick(60)
 
