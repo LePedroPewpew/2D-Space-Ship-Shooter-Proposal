@@ -92,6 +92,7 @@ def main():
     asteroids = []
     score = 0
     asteroid_timer = 0
+    game_over = False
     
     font = pygame.font.Font(None, 36)
     
@@ -106,8 +107,6 @@ def main():
                 if event.key == pygame.K_z:
                     pellets.append(Projectile((player.rect.centerx, player.rect.top)))
         
-        Player.player_movement(player)
-        
         if event.type == pygame.VIDEORESIZE:
             if not fullscreen:
                 screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
@@ -117,39 +116,47 @@ def main():
                 screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
             else:
                 screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
-        
-        pellets = update_projectiles(pellets)        
-        
-        asteroid_timer +=1
 
-        if asteroid_timer >= 50:
-            asteroid_timer = 0
-            asteroids.append(Asteroid((random.randint(50, WIDTH -50), -50)))
-        for asteroid in asteroids:
-            asteroid.update()
-        asteroids = [asteroid for asteroid in asteroids if not asteroid.off_screen()]
+        if not game_over:
+            Player.player_movement(player)
+        
+            pellets = update_projectiles(pellets)        
+        
+            asteroid_timer +=1
+
+            if asteroid_timer >= 50:
+                asteroid_timer = 0
+                asteroids.append(Asteroid((random.randint(50, WIDTH -50), -50)))
+            for asteroid in asteroids:
+                asteroid.update()
+            asteroids = [asteroid for asteroid in asteroids if not asteroid.off_screen()]
         
         
         
         screen.fill((0,0,0))
-        player.draw(screen)
-        for pellet in pellets:
-            pellet.draw(screen)
-        for asteroid in asteroids:
-            asteroid.draw(screen)
+        if not game_over:
+            player.draw(screen)
+            for pellet in pellets:
+                pellet.draw(screen)
+            for asteroid in asteroids:
+                asteroid.draw(screen)
 
-        for asteroid in asteroids[:]:
-            for pellet in pellets[:]:
-                if asteroid.rect.colliderect(pellet.rect):
+            for asteroid in asteroids[:]:
+                for pellet in pellets[:]:
+                    if asteroid.rect.colliderect(pellet.rect):
 
-                    asteroids.remove(asteroid)
-                    pellets.remove(pellet)
-                    score += 1
+                        asteroids.remove(asteroid)
+                        pellets.remove(pellet)
+                        score += 1
 
+                        break
+            for asteroid in asteroids:    
+                if asteroid.rect.colliderect(player.rect):
+                    game_over = True
                     break
-        
-        score_text = font.render(f"Score: {score}", True, (255, 255, 255))
-        screen.blit(score_text, (10, 10))
+            
+            score_text = font.render(f"Score: {score}", True, (255, 255, 255))
+            screen.blit(score_text, (10, 10))
         
         pygame.display.flip()
         clock.tick(60)
