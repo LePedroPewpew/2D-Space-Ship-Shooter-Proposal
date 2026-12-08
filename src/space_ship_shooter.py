@@ -106,7 +106,16 @@ def main():
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_z:
                     pellets.append(Projectile((player.rect.centerx, player.rect.top)))
-        
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_r and game_over:
+                    pellets = []
+                    asteroids = []
+
+                    score = 0
+                    asteroid_timer = 0
+
+                    player = Player((WIDTH//2, HEIGHT//2), sprite_path="temporary_player.png")
+                    game_over = False
         if event.type == pygame.VIDEORESIZE:
             if not fullscreen:
                 screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
