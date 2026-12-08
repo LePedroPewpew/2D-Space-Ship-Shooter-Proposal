@@ -1,7 +1,7 @@
 # 2D-Space-Ship-Shooter
 
 ## Demo
-Demo Video:
+Demo Video: https://youtu.be/g_RpRh8z5JM
 
 ## GitHub Repository
 GitHub Repo: https://github.com/LePedroPewpew/2D-Space-Ship-Shooter-Proposal
