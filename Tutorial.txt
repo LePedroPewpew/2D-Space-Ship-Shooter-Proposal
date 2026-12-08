@@ -1,0 +1,2 @@
+MOVEMENT: Arrowkeys
+Shooting: Z
