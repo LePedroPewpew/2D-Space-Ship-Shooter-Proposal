@@ -116,15 +116,15 @@ def main():
 
                     player = Player((WIDTH//2, HEIGHT//2), sprite_path="temporary_player.png")
                     game_over = False
-            if event.type == pygame.VIDEORESIZE:
-                if not fullscreen:
-                    screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
-            if pygame.key.get_pressed()[pygame.K_f]:
-                fullscreen = not fullscreen
-                if fullscreen:
-                    screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
-                else:
-                    screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
+            #if event.type == pygame.VIDEORESIZE:
+                #if not fullscreen:
+                    #screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
+            #if pygame.key.get_pressed()[pygame.K_f]:
+                #fullscreen = not fullscreen
+                #if fullscreen:
+                    #screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
+                #else:
+                    #screen = pygame.display.set_mode((screen.get_width(), screen.get_height()), pygame.RESIZABLE)
 
         if not game_over:
             Player.player_movement(player)
